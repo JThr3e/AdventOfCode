@@ -17,8 +17,18 @@ fn main() -> io::Result<()> {
         let line = line_result?;
         let gizmo = which_gizmos.entry(line).or_insert(0);
         *gizmo += 1;
-        println!("{}", line);
+        //println!("{}", line);
     }
+
+    let mut gizmo_vec: Vec<_> = which_gizmos.clone().into_iter().collect();
+    gizmo_vec.sort_by(|giz,mo| mo.1.cmp(&giz.1));
+    let max = gizmo_vec[0].0.parse::<i32>().unwrap()*gizmo_vec[1].0.parse::<i32>().unwrap()*gizmo_vec[2].0.parse::<i32>().unwrap();
+
+    for (gizmo, num) in &which_gizmos {
+        println!("{}: {}", gizmo, num);
+    }
+
+    println!("max: {}", max);
     
     
 
